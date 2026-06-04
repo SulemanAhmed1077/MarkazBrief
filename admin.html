@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkazBrief Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--bg); font-family: 'Space Grotesk', sans-serif; color: var(--fg); min-height: 100vh; }
+        .admin-header { border-bottom: 1px solid var(--border); padding: 20px 0; margin-bottom: 30px; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .admin-table th, .admin-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        .admin-table th { background: var(--bg-elevated); color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .admin-table tr:hover { background: var(--card-hover); }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .badge-pro { background: rgba(212, 168, 83, 0.2); color: var(--accent); }
+        .badge-free { background: rgba(100, 116, 139, 0.2); color: var(--muted); }
+        .stat-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 10px; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="admin-header flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+                <h1 class="text-2xl font-bold">Admin Panel</h1>
+                <p class="text-[var(--muted)] text-sm">Manage MarkazBrief Subscribers</p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="exportData()" class="px-4 py-2 bg-[var(--card)] border border-[var(--border)] rounded text-sm hover:bg-[var(--border)] transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Export CSV
+                </button>
+                <button onclick="clearData()" class="px-4 py-2 bg-[var(--danger)] text-white rounded text-sm hover:opacity-90 transition">Clear Data</button>
+                <!-- Logout Button -->
+                <button onclick="logout()" class="px-4 py-2 bg-[var(--accent)] text-[var(--bg)] rounded text-sm font-semibold hover:opacity-90 transition">Logout</button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="stat-card">
+                <p class="text-[var(--muted)] text-xs uppercase mb-1">Total Subscribers</p>
+                <p class="text-3xl font-bold" id="statTotal">0</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-[var(--muted)] text-xs uppercase mb-1">Pro Users</p>
+                <p class="text-3xl font-bold text-[var(--accent)]" id="statPro">0</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-[var(--muted)] text-xs uppercase mb-1">Free Users</p>
+                <p class="text-3xl font-bold" id="statFree">0</p>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden">
+            <div class="p-4 border-b border-[var(--border)] flex justify-between items-center">
+                <h2 class="font-semibold">Subscribers List</h2>
+                <span class="text-xs text-[var(--muted)]" id="lastUpdated"></span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Plan</th>
+                            <th>Phone</th>
+                            <th>Subscribed On</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subscribersTableBody">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="p-10 text-center text-[var(--muted)] hidden">
+                <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                No subscribers yet.
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center mt-8 text-xs text-[var(--muted)]">
+            MarkazBrief Admin Dashboard &copy; 2026
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

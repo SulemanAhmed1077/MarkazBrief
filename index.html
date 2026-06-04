@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkazBrief Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        
+        <!-- Header -->
+        <header class="animate-entrance mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[var(--border)]">
+                <div>
+                    <h1 class="font-display text-4xl lg:text-5xl font-black tracking-tight">
+                        <span class="text-[var(--accent)]">Markaz</span><span class="text-white">Brief</span>
+                    </h1>
+                    <p class="text-[var(--muted)] mt-2 text-sm tracking-wide">Pakistan's AI-Powered Market Intelligence Platform</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <!-- Login Button -->
+                    <button id="openLoginBtn" class="flex items-center gap-2 px-4 py-2 border border-[var(--border)] rounded-lg text-sm hover:bg-[var(--card)] transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        Login
+                    </button>
+
+                    <!-- Subscribe Button -->
+                    <button id="openSubscribeBtn" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-[var(--bg)] font-semibold rounded-lg hover:opacity-90 transition-opacity">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        Subscribe
+                    </button>
+
+                    <div class="flex items-center gap-2 text-sm">
+                        <div class="live-dot"></div>
+                        <span class="text-[var(--success)] font-medium">LIVE</span>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-semibold" id="currentDate"></div>
+                        <div class="text-xs text-[var(--muted)]" id="currentTime"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Rest of the Content (Ticker, Cards, etc.) -->
+        <!-- ... (Apna remaining content yahan waise hi rahega) ... -->
+        
+        <!-- Ticker Bar -->
+        <div class="animate-entrance delay-1 bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden mb-8">
+            <div class="overflow-hidden"><div class="ticker-scroll flex items-center gap-8 py-3 px-4 whitespace-nowrap" id="tickerContent"></div></div>
+        </div>
+
+        <!-- Market Overview Cards -->
+        <section class="animate-entrance delay-2 mb-10">
+            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                Market Overview
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="marketCards"></div>
+        </section>
+
+        <!-- Forex Section -->
+        <section class="animate-entrance delay-3 mb-10">
+            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Forex Rates
+            </h2>
+            <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead><tr><th>Currency Pair</th><th>Bid</th><th>Ask</th><th>Change</th><th>Trend</th></tr></thead>
+                        <tbody id="forexBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- IPO Section -->
+        <section class="animate-entrance delay-4 mb-10">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-3">
+                <h2 class="text-lg font-semibold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    IPO Center
+                </h2>
+                <div class="flex gap-2" id="ipoTabs">
+                    <button class="tab-btn active" data-tab="active">Active</button>
+                    <button class="tab-btn" data-tab="upcoming">Upcoming</button>
+                    <button class="tab-btn" data-tab="closed">Closed</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="ipoGrid"></div>
+        </section>
+
+        <!-- Impact News Section -->
+        <section class="animate-entrance delay-5 mb-10">
+            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                Market Impact News
+            </h2>
+            <div class="space-y-3" id="newsContainer"></div>
+        </section>
+
+        <!-- PSX Summary -->
+        <section class="animate-entrance delay-6 mb-10">
+            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                PSX Top Movers
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] p-5">
+                    <h3 class="text-sm font-semibold text-[var(--success)] mb-4 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                        Top Gainers
+                    </h3>
+                    <div class="space-y-3" id="gainersContainer"></div>
+                </div>
+                <div class="bg-[var(--card)] rounded-xl border border-[var(--border)] p-5">
+                    <h3 class="text-sm font-semibold text-[var(--danger)] mb-4 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        Top Losers
+                    </h3>
+                    <div class="space-y-3" id="losersContainer"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-[var(--border)] pt-6 mt-10 text-center">
+            <p class="text-[var(--muted)] text-sm">MarkazBrief - Your Gateway to Pakistani Markets</p>
+            <p class="text-xs text-[var(--muted)] mt-2">Data refreshed every 30 seconds during market hours</p>
+        </footer>
+    </div>
+
+    <!-- SUBSCRIPTION MODAL -->
+    <div id="subscribeModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeModal('subscribeModal')">&times;</button>
+            <div id="modalStep1" class="modal-step">
+                <h2 class="text-2xl font-bold mb-2 text-center">Stay Ahead of the Market</h2>
+                <p class="text-[var(--muted)] text-center mb-6 text-sm">Get weekly insights, IPO alerts, and impact news directly to your inbox.</p>
+                
+                <form id="subscribeForm" class="space-y-4">
+                    <div>
+                        <label class="text-xs text-[var(--muted)] block mb-1">Full Name</label>
+                        <input type="text" id="subName" placeholder="Ahmed Khan" required class="modal-input">
+                    </div>
+                    <div>
+                        <label class="text-xs text-[var(--muted)] block mb-1">Email Address</label>
+                        <input type="email" id="subEmail" placeholder="ahmed@example.com" required class="modal-input">
+                    </div>
+                    <div>
+                        <label class="text-xs text-[var(--muted)] block mb-1">Phone (Optional)</label>
+                        <input type="tel" id="subPhone" placeholder="+92 300 1234567" class="modal-input">
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="text-xs text-[var(--muted)] block mb-2">Select Plan</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="plan-option">
+                                <input type="radio" name="plan" value="free" id="planFree" checked class="hidden">
+                                <label for="planFree" class="plan-label">
+                                    <span class="plan-name">Free</span>
+                                    <span class="plan-price">$0/mo</span>
+                                    <span class="plan-desc">Weekly Newsletter</span>
+                                </label>
+                            </div>
+                            <div class="plan-option">
+                                <input type="radio" name="plan" value="pro" id="planPro" class="hidden">
+                                <label for="planPro" class="plan-label plan-label-pro">
+                                    <span class="plan-name">Pro</span>
+                                    <span class="plan-price">$2.5/mo</span>
+                                    <span class="plan-desc">Daily Alerts + SMS</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="modal-submit-btn">Subscribe Now</button>
+                </form>
+            </div>
+
+            <div id="modalStep2" class="modal-step hidden text-center py-8">
+                <div class="w-16 h-16 bg-[var(--success)] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">You're Subscribed!</h2>
+                <p class="text-[var(--muted)] mb-6">Check your email for confirmation.</p>
+                <button onclick="closeModal('subscribeModal')" class="px-6 py-2 bg-[var(--card)] rounded-lg text-sm font-medium hover:bg-[var(--border)] transition">Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: LOGIN MODAL -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content max-w-sm">
+            <button class="modal-close-btn" onclick="closeModal('loginModal')">&times;</button>
+            <h2 class="text-2xl font-bold mb-2 text-center">Admin Login</h2>
+            <p class="text-[var(--muted)] text-center mb-6 text-sm">Enter credentials to access dashboard.</p>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="text-xs text-[var(--muted)] block mb-1">User ID</label>
+                    <input type="text" id="loginId" placeholder="admin" required class="modal-input">
+                </div>
+                <div>
+                    <label class="text-xs text-[var(--muted)] block mb-1">Password</label>
+                    <input type="password" id="loginPass" placeholder="1234" required class="modal-input">
+                </div>
+                <p id="loginError" class="text-xs text-[var(--danger)] text-center hidden">Invalid ID or Password</p>
+                <button type="submit" class="modal-submit-btn">Login Securely</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+/* Root Variables */
+:root {
+    --bg: #0a0e17;
+    --bg-elevated: #111827;
+    --fg: #f8fafc;
+    --muted: #64748b;
+    --accent: #d4a853;
+    --accent-dim: rgba(212, 168, 83, 0.15);
+    --card: #1a2234;
+    --card-hover: #222d42;
+    --border: #2d3a50;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Effects */
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 168, 83, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(16, 185, 129, 0.05), transparent),
+        linear-gradient(180deg, var(--bg) 0%, #0d1220 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.grid-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(212, 168, 83, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 168, 83, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Typography */
+.font-display {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Animations */
+@keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+@keyframes flash-update {
+    0% { background-color: rgba(212, 168, 83, 0.3); }
+    100% { background-color: transparent; }
+}
+
+/* NEW: Modal Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Animation Classes */
+.ticker-scroll {
+    animation: ticker 30s linear infinite;
+}
+
+.animate-entrance {
+    opacity: 0;
+    animation: fadeSlideUp 0.6s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.update-flash {
+    animation: flash-update 0.5s ease-out;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .ticker-scroll, .animate-entrance, .live-dot, .update-flash {
+        animation: none;
+    }
+    .animate-entrance { opacity: 1; }
+}
+
+/* Cards */
+.market-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.market-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.market-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.market-card:hover::before {
+    opacity: 1;
+}
+
+.gold-card {
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.1) 0%, var(--card) 100%);
+    border-color: rgba(212, 168, 83, 0.3);
+}
+
+.oil-card {
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.5) 0%, var(--card) 100%);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.psx-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, var(--card) 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Tabs */
+.tab-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+}
+
+.tab-btn:hover {
+    background: var(--card);
+    color: var(--fg);
+}
+
+.tab-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.tab-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* News Item */
+.news-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.news-item:hover {
+    background: var(--card-hover);
+    border-color: rgba(212, 168, 83, 0.3);
+    transform: translateX(8px);
+}
+
+/* Status Badges */
+.status-open {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.status-upcoming {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.status-closed {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Impact Badges */
+.impact-high {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.impact-medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.impact-low {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Data Table */
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table tr:hover td {
+    background: var(--card-hover);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+}
+
+/* Sparkline */
+.sparkline {
+    height: 40px;
+    display: flex;
+    align-items: end;
+    gap: 2px;
+}
+
+.spark-bar {
+    width: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: height 0.3s ease;
+}
+
+.price-value {
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* ==================== NEW: SUBSCRIPTION MODAL STYLES ==================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    padding: 32px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 24px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close-btn:hover { color: var(--fg); }
+
+.modal-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--fg);
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.modal-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.modal-input::placeholder { color: var(--muted); }
+
+/* Plan Selection Cards */
+.plan-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.plan-label:hover { border-color: var(--muted); }
+
+.plan-label-pro { position: relative; }
+.plan-label-pro::before {
+    content: 'POPULAR';
+    position: absolute;
+    top: -8px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+input[name="plan"]:checked + .plan-label {
+    border-color: var(--accent);
+    background: rgba(212, 168, 83, 0.05);
+}
+
+.plan-name { font-weight: 600; font-size: 14px; color: var(--fg); }
+.plan-price { font-size: 18px; font-weight: 700; color: var(--accent); margin: 4px 0; }
+.plan-desc { font-size: 11px; color: var(--muted); }
+
+.modal-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.modal-submit-btn:hover { opacity: 0.9; }
+.modal-submit-btn:active { transform: scale(0.98); }
+
+.modal-step { animation: fadeIn 0.3s ease; }
+.hidden { display: none; }
