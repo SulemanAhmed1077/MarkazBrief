@@ -1,30 +1,30 @@
-// ========== DATA DEFINITIONS (Stored as Numbers for Calculation) ==========
+// ========== DATA DEFINITIONS (Updated with Today's Rates) ==========
 
 let tickerData = [
-    { symbol: 'KSE-100', value: 119842, change: 0.42, up: true },
-    { symbol: 'KSE-30', value: 38567, change: 0.38, up: true },
-    { symbol: 'USD/PKR', value: 278.50, change: -0.12, up: false },
-    { symbol: 'EUR/PKR', value: 302.15, change: 0.08, up: true },
-    { symbol: 'Gold/oz', value: 2342, change: 0.80, up: true },
-    { symbol: 'Brent Crude', value: 82.45, change: -1.20, up: false },
-    { symbol: 'Silver/oz', value: 27.85, change: 0.55, up: true },
-    { symbol: 'Bitcoin', value: 67420, change: 2.35, up: true },
+    { symbol: 'KSE-100', value: 118450, change: 0.42, up: true },
+    { symbol: 'KSE-30', value: 36250, change: 0.38, up: true },
+    { symbol: 'USD/PKR', value: 278.75, change: -0.10, up: false },
+    { symbol: 'EUR/PKR', value: 301.50, change: 0.05, up: true },
+    { symbol: 'Gold/oz', value: 4496, change: 0.80, up: true }, // Updated Rate
+    { symbol: 'Brent Crude', value: 92.70, change: -1.20, up: false }, // Updated Rate
+    { symbol: 'Silver/oz', value: 29.45, change: 0.55, up: true },
+    { symbol: 'Bitcoin', value: 67500, change: 2.35, up: true },
 ];
 
 let marketCardsData = [
-    { title: 'GOLD', price: 2342, unit: 'per Troy oz', pkrPrice: 302400, change: 0.80, up: true, type: 'gold', sparkline: [65, 72, 68, 75, 80, 78, 85, 82, 88, 90] },
-    { title: 'CRUDE OIL', price: 82.45, unit: 'per Barrel (Brent)', pkrPrice: 22950, change: -1.20, up: false, type: 'oil', sparkline: [80, 78, 75, 72, 70, 68, 72, 65, 62, 60] },
-    { title: 'PSX INDEX', price: 119842, unit: 'KSE-100 Index', pkrPrice: 245, change: 0.42, up: true, type: 'psx', sparkline: [50, 55, 52, 58, 62, 60, 65, 70, 68, 75] },
-    { title: 'USD/PKR', price: 278.50, unit: 'Interbank Rate', pkrPrice: 280, change: -0.12, up: false, type: 'forex', sparkline: [70, 72, 68, 65, 62, 60, 58, 55, 52, 50] }
+    { title: 'GOLD', price: 4496, unit: 'per Troy oz', pkrPrice: 301500, change: 0.80, up: true, type: 'gold', sparkline: [65, 72, 68, 75, 80, 78, 85, 82, 88, 90] },
+    { title: 'CRUDE OIL', price: 92.70, unit: 'per Barrel (Brent)', pkrPrice: 21875, change: -1.20, up: false, type: 'oil', sparkline: [80, 78, 75, 72, 70, 68, 72, 65, 62, 60] },
+    { title: 'PSX INDEX', price: 171175.51, unit: 'KSE-100 Index', pkrPrice: 210, change: 0.42, up: true, type: 'psx', sparkline: [50, 55, 52, 58, 62, 60, 65, 70, 68, 75] },
+    { title: 'USD/PKR', price: 278.75, unit: 'Interbank Rate', pkrPrice: 279.00, change: -0.10, up: false, type: 'forex', sparkline: [70, 72, 68, 65, 62, 60, 58, 55, 52, 50] }
 ];
 
 let forexData = [
-    { pair: 'USD/PKR', bid: 278.45, ask: 278.55, change: -0.12, up: false },
-    { pair: 'EUR/PKR', bid: 302.10, ask: 302.20, change: 0.08, up: true },
-    { pair: 'GBP/PKR', bid: 352.80, ask: 352.95, change: 0.15, up: true },
-    { pair: 'SAR/PKR', bid: 74.20, ask: 74.28, change: -0.05, up: false },
-    { pair: 'AED/PKR', bid: 75.80, ask: 75.90, change: -0.08, up: false },
-    { pair: 'CNY/PKR', bid: 38.35, ask: 38.42, change: 0.02, up: true },
+    { pair: 'USD/PKR', bid: 278.70, ask: 278.80, change: -0.10, up: false },
+    { pair: 'EUR/PKR', bid: 301.40, ask: 301.60, change: 0.05, up: true },
+    { pair: 'GBP/PKR', bid: 351.20, ask: 351.50, change: 0.15, up: true },
+    { pair: 'SAR/PKR', bid: 74.30, ask: 74.35, change: -0.05, up: false },
+    { pair: 'AED/PKR', bid: 75.90, ask: 75.95, change: -0.08, up: false },
+    { pair: 'CNY/PKR', bid: 38.40, ask: 38.45, change: 0.02, up: true },
 ];
 
 const ipoData = {
@@ -75,17 +75,33 @@ function formatNumber(num) {
 }
 
 function simulateDataChange() {
-    const getFluctuation = (val) => val + (Math.random() - 0.5) * (val * 0.002);
+    // Logic: User requested $2-$3 fluctuation for commodities
+    const getDollarFluctuation = () => (Math.random() * 6 - 3); // Random value between -3 and +3
+    
+    // Standard percentage fluctuation for others
+    const getPercentFluctuation = (val) => val + (Math.random() - 0.5) * (val * 0.002);
 
     tickerData.forEach(item => {
-        item.value = getFluctuation(item.value);
+        // Check if it's a dollar commodity (Gold, Oil, Bitcoin)
+        if (item.symbol.includes('Gold') || item.symbol.includes('Brent') || item.symbol.includes('Silver') || item.symbol.includes('Bit')) {
+             item.value += getDollarFluctuation();
+        } else {
+             item.value = getPercentFluctuation(item.value);
+        }
         item.change = parseFloat((Math.random() * 2 - 1).toFixed(2));
         item.up = item.change >= 0;
     });
 
     marketCardsData.forEach(item => {
-        item.price = getFluctuation(item.price);
-        item.pkrPrice = Math.round(getFluctuation(item.pkrPrice));
+        // Check card type for specific fluctuation
+        if (item.type === 'gold' || item.type === 'oil') {
+            item.price += getDollarFluctuation();
+            item.pkrPrice = Math.round(item.price * 129); // Rough PKR conversion
+        } else {
+            item.price = getPercentFluctuation(item.price);
+            item.pkrPrice = Math.round(getPercentFluctuation(item.pkrPrice));
+        }
+
         item.change = parseFloat((Math.random() * 2 - 1).toFixed(2));
         item.up = item.change >= 0;
         item.sparkline.shift();
@@ -93,18 +109,18 @@ function simulateDataChange() {
     });
 
     forexData.forEach(item => {
-        item.bid = parseFloat(getFluctuation(item.bid).toFixed(2));
-        item.ask = parseFloat(getFluctuation(item.ask).toFixed(2));
+        item.bid = parseFloat(getPercentFluctuation(item.bid).toFixed(2));
+        item.ask = parseFloat(getPercentFluctuation(item.ask).toFixed(2));
         item.change = parseFloat((Math.random() * 1 - 0.5).toFixed(2));
         item.up = item.change >= 0;
     });
 
     topGainers.forEach(item => {
-        item.price = parseFloat(getFluctuation(item.price).toFixed(2));
+        item.price = parseFloat(getPercentFluctuation(item.price).toFixed(2));
         item.change = parseFloat((item.change + (Math.random() - 0.5)).toFixed(2));
     });
     topLosers.forEach(item => {
-        item.price = parseFloat(getFluctuation(item.price).toFixed(2));
+        item.price = parseFloat(getPercentFluctuation(item.price).toFixed(2));
         item.change = parseFloat((item.change + (Math.random() - 0.5)).toFixed(2));
     });
 }
@@ -281,6 +297,7 @@ function updateDateTime() {
 // ========== AUTO UPDATE LOGIC ==========
 
 function startAutoUpdate() {
+    // Market Data Update (Every 4 seconds)
     setInterval(() => {
         simulateDataChange();
         renderTicker();
@@ -288,6 +305,14 @@ function startAutoUpdate() {
         renderForexTable();
         renderMovers();
     }, 4000);
+
+    // News Update (Every 5 Minutes as requested)
+    setInterval(() => {
+        console.log("Refreshing News...");
+        // You could add logic here to fetch new news, for now we re-render
+        // Or shuffle the array to simulate update
+        renderNews(); 
+    }, 300000); // 300,000ms = 5 minutes
 }
 
 // ========== EVENT LISTENERS ==========
